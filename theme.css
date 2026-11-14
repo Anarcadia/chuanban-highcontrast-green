@@ -142,7 +142,7 @@ settings:
 @font-face {
   font-family: 'MP Western Sans';
   src: local('Inter'), local('SF Pro Text'), local('.AppleSystemUIFont'), local('Segoe UI'), local('Helvetica Neue'), local('Arial');
-  unicode-range: U+0000-024F, U+0250-02AF, U+1E00-1EFF, U+2000-206F, U+2070-209F, U+20A0-20CF, U+2100-214F;
+  unicode-range: U+0000-024F, U+0250-02AF, U+1E00-1EFF, U+2000-2013, U+2015-2017, U+201E-2025, U+2027-206F, U+2070-209F, U+20A0-20CF, U+2100-214F;
   font-weight: 300 500;
   font-style: normal;
   font-display: swap;
@@ -150,7 +150,7 @@ settings:
 @font-face {
   font-family: 'MP Western Sans';
   src: local('Inter Bold'), local('SF Pro Text Bold'), local('Segoe UI Bold'), local('Helvetica Neue Bold'), local('Arial Bold');
-  unicode-range: U+0000-024F, U+0250-02AF, U+1E00-1EFF, U+2000-206F, U+2070-209F, U+20A0-20CF, U+2100-214F;
+  unicode-range: U+0000-024F, U+0250-02AF, U+1E00-1EFF, U+2000-2013, U+2015-2017, U+201E-2025, U+2027-206F, U+2070-209F, U+20A0-20CF, U+2100-214F;
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
@@ -1441,6 +1441,7 @@ a.tag,
   box-shadow: var(--mp-hard-shadow-size) 0px 0px var(--mp-green-shadow), var(--mp-hard-shadow-size) var(--mp-hard-shadow-size) 0px var(--mp-green-shadow) !important;
 }
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
+  font-family: var(--font-monospace) !important;
   padding-left: 16px !important;
   padding-right: 16px !important;
   line-height: 1.45 !important;
@@ -1975,34 +1976,42 @@ body .popover.hover-popover {
 /* ==============================================================================
    8. 字体预设扩展（含 chuanban-preset-switcher 联动）与悬浮预览卡高密度锁定
    ============================================================================== */
-body.mp-font-typewriter,
-body.preset-notion-serif,
-.preset-notion-serif {
+body.mp-font-typewriter {
   --font-text-theme: var(--mp-font-typewriter-stack);
   --font-text: var(--font-text-override), var(--mp-font-typewriter-stack);
 }
 body.mp-font-typewriter .markdown-rendered,
 body.mp-font-typewriter .markdown-source-view.mod-cm6 .cm-content,
-body.mp-font-typewriter .markdown-source-view.mod-cm6 .cm-line,
-body.preset-notion-serif .markdown-rendered,
-body.preset-notion-serif .markdown-source-view.mod-cm6 .cm-content,
-body.preset-notion-serif .markdown-source-view.mod-cm6 .cm-line {
+body.mp-font-typewriter .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) {
   font-family: var(--font-text-override), var(--mp-font-typewriter-stack) !important;
 }
 
 body.mp-font-songti,
 body.preset-songti-serif,
-.preset-songti-serif {
+.preset-songti-serif,
+body.preset-notion-serif,
+.preset-notion-serif {
   --font-text-theme: var(--mp-font-songti-stack);
   --font-text: var(--font-text-override), var(--mp-font-songti-stack);
   --line-height-normal: 1.68;
 }
 body.mp-font-songti .markdown-rendered,
 body.mp-font-songti .markdown-source-view.mod-cm6 .cm-content,
-body.mp-font-songti .markdown-source-view.mod-cm6 .cm-line,
+body.mp-font-songti .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock),
 body.preset-songti-serif .markdown-rendered,
 body.preset-songti-serif .markdown-source-view.mod-cm6 .cm-content,
-body.preset-songti-serif .markdown-source-view.mod-cm6 .cm-line {
+body.preset-songti-serif .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock),
+.preset-songti-serif.markdown-rendered,
+.preset-songti-serif .markdown-rendered,
+.preset-songti-serif .markdown-source-view.mod-cm6 .cm-content,
+.preset-songti-serif .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock),
+body.preset-notion-serif .markdown-rendered,
+body.preset-notion-serif .markdown-source-view.mod-cm6 .cm-content,
+body.preset-notion-serif .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock),
+.preset-notion-serif.markdown-rendered,
+.preset-notion-serif .markdown-rendered,
+.preset-notion-serif .markdown-source-view.mod-cm6 .cm-content,
+.preset-notion-serif .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) {
   font-family: var(--font-text-override), var(--mp-font-songti-stack) !important;
 }
 

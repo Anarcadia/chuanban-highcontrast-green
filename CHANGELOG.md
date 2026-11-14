@@ -4,6 +4,16 @@ All notable changes to **`chuanban-green`（松绿记事本）** are documented 
 
 ---
 
+## [Unreleased]
+
+### Fixed / 修复
+- **Notion Serif Preset Routing Fix（修复 `preset-notion-serif` 类名误绑至打字机体导致衬线宋体正文失效的问题）**:
+  - Moved `body.preset-notion-serif` and `.preset-notion-serif` from `body.mp-font-typewriter` to `body.mp-font-songti` (`--mp-font-songti-stack`), ensuring companion preset switchers and per-note `cssclasses: [preset-notion-serif]` properly render body prose in Songti / SimSun serif without affecting default dual-mode font selection for standard users.
+  - Scoped `.cm-line` typography preset overrides with `:not(.HyperMD-codeblock)` and locked `.cm-line.HyperMD-codeblock` to `var(--font-monospace)`, keeping fenced code blocks in crisp monospace under serif presets.
+  - Refined `MP Western Sans` `unicode-range` to exclude CJK curly quotes (`U+2018–U+201D`), em-dash (`U+2014`), and ellipsis (`U+2026`) so Chinese punctuation falls through to full-width Songti / SimSun glyphs.
+
+---
+
 ## [1.0.5] - 2026-11-10
 
 ### Fixed / 修复
