@@ -4,13 +4,25 @@ All notable changes to **`chuanban-green`（松绿记事本）** are documented 
 
 ---
 
-## [Unreleased]
+## [1.1.0] - 2026-12-08
 
-### Fixed / 修复
-- **Notion Serif Preset Routing Fix（修复 `preset-notion-serif` 类名误绑至打字机体导致衬线宋体正文失效的问题）**:
-  - Moved `body.preset-notion-serif` and `.preset-notion-serif` from `body.mp-font-typewriter` to `body.mp-font-songti` (`--mp-font-songti-stack`), ensuring companion preset switchers and per-note `cssclasses: [preset-notion-serif]` properly render body prose in Songti / SimSun serif without affecting default dual-mode font selection for standard users.
-  - Scoped `.cm-line` typography preset overrides with `:not(.HyperMD-codeblock)` and locked `.cm-line.HyperMD-codeblock` to `var(--font-monospace)`, keeping fenced code blocks in crisp monospace under serif presets.
-  - Refined `MP Western Sans` `unicode-range` to exclude CJK curly quotes (`U+2018–U+201D`), em-dash (`U+2014`), and ellipsis (`U+2026`) so Chinese punctuation falls through to full-width Songti / SimSun glyphs.
+### Added / 新增
+- **IBM Carbon Swiss-Grid Claudian Upgrade（Claudian 面板深度升级：宽屏 `1px` 侧栏分界 + IBM Carbon 瑞士直线网格输入区）**:
+  - Added permanent `1px` vertical structural divider on `.claudian-session-resizer` (widening to `2px` pine-green on hover/drag), unified `.claudian-session-sidebar` warm newsprint surface, internal divider line, and active session `3px` pine-green accent bar.
+  - Upgraded the composer area to the IBM Carbon `0px` sharp grid layout: flush-mounted top tab bar with `2px` pine-green top active indicator, three-tier divided composer (context bar / typewriter editor / bottom tool strip), left `2px` pine-green Dismissible Tags for selection chips and linked files (with `:empty` hidden slot protection and inverted pine-green hover on `×`), and `overflow: visible` + explicit stacking order (`z-index`) so model/slash popovers are never clipped.
+- **Default Minimalist Line Icon Kit & Iconize Track Unification（10 枚默认线条图标套件 + 方式 B 文件夹悬停切箭头 + Iconize 轨道整合）**:
+  - Added 10 pure-CSS SVG mask icons (`16×16px`, `1.35px` stroke) covering File Explorer (`.md`, `.base`, `.canvas`, `.excalidraw.md`, `.pdf`, images, media), bookmarks, top editor tabs, header breadcrumbs/title, Quick Switcher (`⌘ O`), `[[` link suggest (excluding Command Palette `⌘ P`), and document context-menu icons.
+  - Folders show crisp closed/open line icons at rest and smoothly reveal the native collapse chevron on hover; unified `obsidian-icon-folder` (Iconize) icons onto the exact same `-20px` icon track with first-line optical centering, plus a 3-mode `mp-icon-kit` Style Settings toggle.
+- **Unified `0px` Empty-State Actions（空标签页快捷动作按钮统一）**:
+  - Unified Obsidian 1.15 native `.mod-pill` empty-tab buttons and Excalidraw injected `<button>` entries into equal-width `0px` sharp ivory cards with pine-green hard-shadow hover and crisp monospace hotkey caps.
+
+### Fixed & Improved / 修复与改进
+- **Obsidian 1.15.1 Native `Bases` 4-View Rewrite**: Replaced legacy `.bases-th` rules with authentic Obsidian 1.15 `.bases-*` selectors covering Table, Cards, List, Kanban, toolbar views, CTA button, and menus in `0px` sharp newsprint + pine-green styling.
+- **Obsidian 1.15.1 Plugin List Toggle Switch Alignment**: Added high-specificity `.setting-group.mod-list .checkbox-container` and `.modal .checkbox-container` overrides with `top: 50% + translate3d(..., -50%, 0)` centering so rectangular mechanical switches never misalign in Community Plugins settings.
+- **Editing Mode Syntax Fixes**: Removed background block from `.cm-formatting-list` bullets and scoped `.cm-formatting-quote` (`>`) pine-green inverted badge strictly to active lines in Live Preview and Source Mode (eliminating solid green blocks on inactive Live Preview quote lines).
+- **macOS Dark Translucent Ribbon Lock**: Enforced opaque `var(--background-secondary)` and `1px` border on `body.is-translucent .workspace-ribbon.mod-primary`.
+- **Bookish Serif Preset Upgrade（书卷衬线模式升级）**:
+  - Routed `body.preset-notion-serif` / `.preset-notion-serif` and `body.mp-font-songti` to `'MP Western Serif'` (`Anthropic Serif` with cross-OS serif fallbacks) + full-width `Songti SC`, cleared `-webkit-text-stroke` on bold serif text to prevent blurry strokes, locked code blocks & inline code strictly to `var(--font-monospace)`, and refined CJK punctuation fallback.
 
 ---
 

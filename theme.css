@@ -1,7 +1,7 @@
 /* ==============================================================================
    chuanban-green (松绿记事本) — Botanical Editorial Neo-Brutalism Theme for Obsidian
    Author: chuanban (https://github.com/Anarcadia)
-   Version: 1.0.5
+   Version: 1.1.0
    License: MIT
    Description: 「松绿记事本」暖调纸媒新粗野主义 (Warm Editorial Neo-Brutalism) 独立主题。
                 复刻「直角高对比 1px 外露黑框网格 + 三阶灰调印刷纸张底色 + 黑粗体排版 +
@@ -34,8 +34,21 @@ settings:
             value: mp-font-gothic
           - label: "更纱打字机体 (Sarasa Mono Slab SC · 复古活字机械感)"
             value: mp-font-typewriter
-          - label: "经典书卷宋体 (西文无衬线 + 宋体-简 · 传统学术期刊感)"
+          - label: "经典书卷衬线 (Anthropic Serif 西文 + 宋体-简 · 传统学术期刊感)"
             value: mp-font-songti
+    - id: mp-icon-kit
+      title: 简约线条默认图标套件 (Default Page & Menu Icons)
+      description: 为文件树（文章填满缩进位、文件夹平时显示图标悬停切折叠箭头）、顶栏 Tab、面包屑与快捷菜单自动补齐线条图标，并与 Iconize 自定义图标共轨对齐
+      type: class-select
+      allowEmpty: false
+      default: mp-icons-all
+      options:
+          - label: "全界面开启 · 文件树 + Tab + 面包屑 + 菜单（默认）"
+            value: mp-icons-all
+          - label: "仅左侧文件树与侧栏列表开启"
+            value: mp-icons-tree-only
+          - label: "关闭（恢复 Obsidian 原生）"
+            value: mp-icons-off
     - id: mp-hard-shadow-size
       title: 粗犷亮色硬阴影偏移量 (Hard Shadow Offset)
       description: 调整提问框、引用块、弹窗与悬浮按钮右下角淡绿硬阴影的粗犷程度 (默认 3px)
@@ -155,6 +168,24 @@ settings:
   font-style: normal;
   font-display: swap;
 }
+/* 书卷衬线模式专属西文/数字隔离字体：优先 Anthropic Serif，跨机优雅回退 Charter / Source Serif 4 / Georgia */
+@font-face {
+  font-family: 'MP Western Serif';
+  src: local('Anthropic Serif Web Text Light'),
+       local('AnthropicSerifWebWeb-TextLight'),
+       local('Anthropic Serif Web'),
+       local('Anthropic Serif'),
+       local('Charter'),
+       local('Source Serif 4'),
+       local('New York'),
+       local('Georgia'),
+       local('Cambria'),
+       local('Times New Roman');
+  unicode-range: U+0000-024F, U+0250-02AF, U+1E00-1EFF, U+2000-2013, U+2015-2017, U+201E-2025, U+2027-206F, U+2070-209F, U+20A0-20CF, U+2100-214F;
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* ==============================================================================
    2. 全局变量：直角网格、灰调印刷纸色、浓绿/淡绿体系与硬边亮色阴影
@@ -166,7 +197,7 @@ body {
      - 完美接入 Obsidian 原生「设置 → 外观 → 字体」覆盖钩子 (--font-*-override) */
   --mp-font-gothic-stack: 'Inter', 'SF Pro Display', 'SF Pro Text', 'Segoe UI', 'MP Editorial Gothic', 'vivo Sans', 'OPPO Sans 4.0', 'Sarasa Gothic SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
   --mp-font-typewriter-stack: 'Sarasa Mono Slab SC', '等距更纱黑体 Slab SC', 'Sarasa Mono SC', '等距更纱黑体 SC', 'JetBrains Mono', 'SF Mono', 'SFMono-Regular', 'Cascadia Mono', 'Consolas', 'Menlo', 'MP Editorial Typewriter Fallback', 'Source Han Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', ui-monospace, monospace;
-  --mp-font-songti-stack: 'MP Western Sans', 'Songti SC', 'Songti TC', 'STSong', 'SimSun', 'NSimSun', 'Source Serif 4', Georgia, serif;
+  --mp-font-songti-stack: 'MP Western Serif', 'Songti SC', 'Songti TC', 'STSong', 'SimSun', 'NSimSun', 'Source Serif 4', Georgia, serif;
   --mp-font-mono-stack: 'Sarasa Mono Slab SC', '等距更纱黑体 Slab SC', 'JetBrains Mono', 'IBM Plex Mono', 'SF Mono', 'SFMono-Regular', 'Cascadia Mono', 'Consolas', 'Sarasa Mono SC', '等距更纱黑体 SC', Menlo, Monaco, 'MP Editorial Typewriter Fallback', 'Source Han Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', ui-monospace, monospace;
 
   --font-interface-theme: var(--mp-font-gothic-stack);
@@ -473,13 +504,18 @@ body.is-hidden-frameless:not(.is-fullscreen) .titlebar-button-container.mod-righ
 
 .workspace-ribbon,
 .workspace-ribbon.mod-left,
-.workspace-ribbon.mod-primary {
+.workspace-ribbon.mod-primary,
+body.is-translucent .workspace-ribbon,
+body.is-translucent .workspace-ribbon.mod-left,
+body.is-translucent .workspace-ribbon.mod-primary {
   background-color: var(--background-secondary) !important;
   border-right: 1px solid var(--mp-ink-border) !important;
   margin-top: 36px !important;
+  opacity: 1 !important;
 }
 
-.workspace-ribbon::before {
+.workspace-ribbon::before,
+body.is-translucent .workspace-ribbon::before {
   background-color: var(--background-secondary) !important;
   border-bottom: 1px solid var(--mp-ink-border) !important;
   height: 36px !important;
@@ -892,43 +928,164 @@ button.claudian-session-group-toggle:hover {
   border-color: var(--mp-ink-border) !important;
 }
 
-/* 底部当前关联笔记指示行 (📄 文件名)：解除 20px 高度锁死，复刻原图清爽无框底栏印字 */
-.claudian-input-info-row {
-  height: auto !important;
-  min-height: 24px !important;
-  padding: 2px 4px !important;
-  align-items: center !important;
-}
-.claudian-input-info-linked {
-  height: auto !important;
-  min-height: 24px !important;
+/* --- Claudian 整体大布局（宽屏 1px 瑞士网格竖线分界 + 侧栏双态）与 IBM Carbon 直线网格输入区 --- */
+.workspace-leaf-content .view-content.claudian-container:not(.claudian-zen) {
   padding: 0 !important;
-  gap: 4px !important;
-  border-radius: 0px !important;
-  align-items: center !important;
+  background-color: var(--background-primary) !important;
 }
-.claudian-input-info-linked > button.claudian-input-info-linked-main {
-  height: auto !important;
-  min-height: 24px !important;
-  padding: 3px 8px !important;
-  gap: 6px !important;
+
+.claudian-container:not(.claudian-zen) .claudian-chat-panel,
+.claudian-container:not(.claudian-zen) .claudian-messages-wrapper {
+  background-color: var(--background-primary) !important;
+}
+
+.claudian-container:not(.claudian-zen) .claudian-messages {
+  padding: 12px 14px 16px 14px !important;
+}
+
+/* 对话流与下方操控坞：1px 炭黑通栏横线清晰切分 */
+.claudian-container:not(.claudian-zen) .claudian-input-footer {
+  background-color: var(--background-secondary) !important;
+  border-top: 1px solid var(--mp-ink-border) !important;
+  padding: 10px 14px 12px 14px !important;
+}
+
+/* 宽屏主对话区与右侧会话侧栏：常驻 1px 炭黑竖线（保留 5px 拖拽热区，零缝隙贴齐） */
+.claudian-container .claudian-session-resizer {
+  flex: 0 0 5px !important;
+  margin-inline: -2px !important;
+  z-index: 3 !important;
+}
+.claudian-container .claudian-session-resizer::after {
+  inset-inline-start: 2px !important;
+  width: 1px !important;
+  background-color: var(--mp-ink-border) !important;
+}
+.claudian-container .claudian-session-resizer:hover::after,
+.claudian-container .claudian-session-resizer:focus-visible::after,
+.claudian-container.claudian-resizing-session-sidebar .claudian-session-resizer::after {
+  inset-inline-start: 1px !important;
+  width: 2px !important;
+  background-color: var(--mp-green-deep) !important;
+}
+
+/* 右侧会话侧边栏：旧报刊暖灰底 + 满宽 1px 内切横线 + 松绿选中强调竖条 */
+.claudian-container .claudian-session-sidebar {
+  background-color: var(--background-secondary) !important;
+  padding: 6px 0 10px 0 !important;
+}
+.claudian-session-sidebar .claudian-session-new-control,
+.claudian-session-sidebar .claudian-session-search-control,
+.claudian-session-sidebar .claudian-session-archive-control {
+  margin: 1px 6px !important;
+  padding: 6px 10px !important;
   border-radius: 0px !important;
-  border: 1px solid var(--mp-ink-border-soft) !important;
-  background-color: var(--background-primary-alt) !important;
+  color: var(--text-normal) !important;
+  font-family: var(--font-monospace) !important;
+  font-weight: 500 !important;
+}
+.claudian-session-sidebar .claudian-session-new-control:hover,
+.claudian-session-sidebar .claudian-session-search-control:hover,
+.claudian-session-sidebar .claudian-session-archive-control:hover {
+  background-color: var(--mp-green-tint) !important;
+  color: var(--mp-text-strong) !important;
+}
+.claudian-session-sidebar .claudian-history-list {
+  margin-top: 6px !important;
+  padding-top: 4px !important;
+  border-top: 1px solid var(--mp-ink-border) !important;
+}
+.claudian-session-sidebar .claudian-history-item {
+  margin: 1px 6px !important;
+  padding: 6px 10px !important;
+  border: 1px solid transparent !important;
+  border-left: 3px solid transparent !important;
+  border-radius: 0px !important;
+  box-sizing: border-box !important;
+}
+.claudian-session-sidebar .claudian-history-item .claudian-history-item-title {
+  color: var(--text-normal) !important;
+}
+.claudian-session-sidebar .claudian-history-item:hover:not(.active) {
+  background-color: var(--mp-green-tint) !important;
+  border-color: transparent !important;
+}
+.claudian-session-sidebar .claudian-history-item.active {
+  background-color: var(--mp-green-soft) !important;
+  border: 1px solid var(--mp-ink-border) !important;
+  border-left: 3px solid var(--mp-green-deep) !important;
+  border-radius: 0px !important;
+}
+.claudian-session-sidebar .claudian-history-item.active .claudian-history-item-title {
+  color: var(--mp-text-on-soft) !important;
+  font-weight: 600 !important;
+}
+
+/* IBM Carbon 顶栏会话 Tab 栏：0px 直角贴合输入框上沿，激活格带 2px 深松绿顶边粗线 */
+.claudian-container .claudian-input-nav-row {
+  padding: 0 !important;
+  margin-bottom: -1px !important;
+  position: relative;
+  z-index: 1;
+}
+.claudian-container .claudian-tab-badges:not(:empty) {
+  display: inline-flex !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  border: 1px solid var(--mp-ink-border) !important;
+  border-bottom: none !important;
+  border-radius: 0px !important;
+  background-color: var(--background-secondary-alt) !important;
+}
+.claudian-container button.claudian-tab-badge {
+  flex: 0 0 30px !important;
+  width: 30px !important;
+  min-width: 30px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+  border: none !important;
+  border-right: 1px solid var(--mp-ink-border-soft) !important;
+  border-radius: 0px !important;
+  background-color: transparent !important;
+  color: var(--text-muted) !important;
+  font-family: var(--font-monospace) !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums !important;
   box-shadow: none !important;
-  line-height: 1.35 !important;
 }
-.claudian-input-info-linked > button.claudian-input-info-linked-main:hover {
+.claudian-container .claudian-tab-badges > button.claudian-tab-badge:last-child {
+  border-right: none !important;
+}
+.claudian-container button.claudian-tab-badge.claudian-tab-badge-expanded {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  padding: 0 10px !important;
+}
+.claudian-container button.claudian-tab-badge:hover {
+  background-color: var(--mp-green-tint) !important;
+  color: var(--mp-text-strong) !important;
+}
+.claudian-container button.claudian-tab-badge.claudian-tab-badge-active {
+  background-color: var(--background-primary-alt) !important;
+  color: var(--mp-text-strong) !important;
+  box-shadow: inset 0 2px 0 var(--mp-green-deep) !important;
+}
+.claudian-container button.claudian-input-nav-btn,
+.claudian-container button.claudian-tab-undo-close {
+  height: 28px !important;
+  min-height: 28px !important;
+  border: 1px solid transparent !important;
+  border-radius: 0px !important;
+  background: transparent !important;
+  color: var(--text-muted) !important;
+  box-shadow: none !important;
+}
+.claudian-container button.claudian-input-nav-btn:hover:not(:disabled),
+.claudian-container button.claudian-tab-undo-close:hover {
   background-color: var(--mp-green-tint) !important;
   border-color: var(--mp-ink-border) !important;
-}
-.claudian-input-info-linked > button.claudian-input-info-linked-remove {
-  height: auto !important;
-  min-height: 22px !important;
-  border: none !important;
-  box-shadow: none !important;
-  background: transparent !important;
-  padding: 2px 6px !important;
+  color: var(--mp-text-strong) !important;
 }
 
 /* AI 回答正文：紧凑高可读性黑粗体排版 */
@@ -944,9 +1101,9 @@ button.claudian-session-group-toggle:hover {
   color: var(--mp-text-strong) !important;
 }
 
-/* 底部 Prompt 输入框容器：复刻原图直角黑框 + 等宽输入区 */
+/* IBM Carbon 瑞士直线网格主输入容器：三段通栏建筑切格（状态栏 / 纯净输入区 / 底栏工具格） */
 .claudian-input-composer {
-  background-color: var(--background-secondary) !important;
+  background-color: transparent !important;
   border-radius: 0px !important;
   box-shadow: none !important;
 }
@@ -954,10 +1111,12 @@ button.claudian-session-group-toggle:hover {
 .claudian-input-wrapper {
   --claudian-input-wrapper-radius: 0px !important;
   --claudian-input-wrapper-border-color: var(--mp-ink-border) !important;
-  background-color: var(--background-primary) !important;
+  background-color: var(--background-primary-alt) !important;
   border: 1.5px solid var(--mp-ink-border) !important;
   border-radius: 0px !important;
   box-shadow: var(--mp-hard-shadow-sm) var(--mp-hard-shadow-sm) 0px var(--mp-green-shadow) !important;
+  overflow: visible !important;
+  z-index: 5;
 }
 
 .claudian-input-wrapper:focus-within {
@@ -965,32 +1124,159 @@ button.claudian-session-group-toggle:hover {
   box-shadow: var(--mp-hard-shadow-size) var(--mp-hard-shadow-size) 0px var(--mp-green-tab) !important;
 }
 
+/* 上格：选区/上下文状态栏 + Carbon 左 2px 松绿强调条 Dismissible Tag */
+.claudian-container .claudian-context-row.has-content {
+  padding: 6px 10px !important;
+  gap: 6px !important;
+  border-bottom: 1px solid var(--mp-ink-border-soft) !important;
+  background-color: var(--background-primary) !important;
+}
+
+.claudian-container .claudian-context-chip {
+  height: 24px !important;
+  min-height: 24px !important;
+  padding: 0 2px 0 8px !important;
+  gap: 6px !important;
+  border: none !important;
+  border-left: 2px solid var(--mp-green-deep) !important;
+  border-radius: 0px !important;
+  background-color: var(--mp-green-tint) !important;
+  color: var(--text-normal) !important;
+  font-family: var(--font-monospace) !important;
+  font-size: 11.5px !important;
+  box-shadow: none !important;
+}
+.claudian-container .claudian-context-chip > button.claudian-context-chip-main,
+.claudian-container .claudian-context-chip > button.claudian-context-chip-main:is(:hover, :focus, :focus-visible, :active) {
+  height: 100% !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0px !important;
+  background: transparent !important;
+  color: var(--text-normal) !important;
+  box-shadow: none !important;
+}
+.claudian-container .claudian-context-chip > button.claudian-context-chip-remove {
+  width: 20px !important;
+  height: 20px !important;
+  flex: 0 0 20px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0px !important;
+  background: transparent !important;
+  color: var(--text-muted) !important;
+  box-shadow: none !important;
+}
+.claudian-container .claudian-context-chip > button.claudian-context-chip-remove:is(:hover, :focus-visible) {
+  background-color: var(--mp-green-deep) !important;
+  color: #F4F2EC !important;
+}
+
+/* 中格：打字机正文输入区 */
 .claudian-input-wrapper .claudian-composer-editor {
+  --claudian-composer-padding-top: 10px;
+  --claudian-composer-padding-inline: 12px;
+  --claudian-composer-padding-bottom: 12px;
   font-family: var(--font-monospace) !important;
   font-size: 12.5px !important;
   line-height: 1.5 !important;
   color: var(--text-normal) !important;
 }
 
-.claudian-input-toolbar,
-.claudian-input-toolbar button.claudian-toolbar-chip,
-.claudian-input-info-row,
-.claudian-context-chip {
+/* 下格：Carbon 通栏底栏工具格（1px 顶切线 + 右切垂直分隔线） */
+.claudian-container .claudian-input-toolbar {
+  padding: 0 !important;
+  gap: 0 !important;
+  border-top: 1px solid var(--mp-ink-border) !important;
+  background-color: var(--background-primary) !important;
   font-family: var(--font-monospace) !important;
   font-size: 11.5px !important;
   border-radius: 0px !important;
 }
 
-.claudian-context-chip {
-  height: auto !important;
-  min-height: 24px !important;
-  padding: 3px 8px !important;
+.claudian-container .claudian-input-toolbar button.claudian-toolbar-chip {
+  height: 30px !important;
+  padding: 0 10px !important;
+  gap: 6px !important;
+  border: none !important;
+  border-right: 1px solid var(--mp-ink-border-soft) !important;
   border-radius: 0px !important;
-  border: 1px solid var(--mp-ink-border-soft) !important;
+  background: transparent !important;
+  color: var(--text-muted) !important;
+  font-family: var(--font-monospace) !important;
+  font-size: 11.5px !important;
+  box-shadow: none !important;
+}
+.claudian-container .claudian-input-toolbar button.claudian-toolbar-chip .claudian-toolbar-chip-primary {
+  color: var(--text-normal) !important;
+  font-weight: 600 !important;
+}
+.claudian-container .claudian-input-toolbar button.claudian-toolbar-chip:is(:hover, [aria-expanded="true"]) {
+  background-color: var(--mp-green-tint) !important;
+  color: var(--mp-text-strong) !important;
+}
+
+/* 底部当前关联笔记行：显式隐藏空槽位 + Carbon Dismissible Tag（左 2px 松绿条 + 1px 竖切关闭格） */
+.claudian-container .claudian-input-info-row {
+  height: auto !important;
+  min-height: 26px !important;
+  padding: 8px 0 0 0 !important;
+  gap: 8px !important;
+  align-items: center !important;
+  font-family: var(--font-monospace) !important;
+  font-size: 11.5px !important;
+}
+.claudian-container .claudian-input-info-linked:empty {
+  display: none !important;
+}
+.claudian-container .claudian-input-info-linked:not(:empty) {
+  display: inline-flex !important;
+  align-items: stretch !important;
+  height: 26px !important;
+  padding: 0 !important;
+  gap: 0 !important;
   background-color: var(--background-primary-alt) !important;
+  border: 1px solid var(--mp-ink-border) !important;
+  border-left: 2px solid var(--mp-green-deep) !important;
+  border-radius: 0px !important;
+  box-sizing: border-box !important;
+}
+.claudian-container .claudian-input-info-linked > button.claudian-input-info-linked-main,
+.claudian-container .claudian-input-info-linked > button.claudian-input-info-linked-main:is(:focus, :focus-visible, :active, :disabled) {
+  height: 100% !important;
+  padding: 0 9px !important;
+  gap: 6px !important;
+  border: 0 !important;
+  border-radius: 0px !important;
+  background: transparent !important;
+  color: var(--text-normal) !important;
+  font-family: var(--font-monospace) !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+.claudian-container .claudian-input-info-linked > button.claudian-input-info-linked-main:not(:disabled):hover {
+  background-color: var(--mp-green-tint) !important;
+  color: var(--mp-text-strong) !important;
+}
+.claudian-container .claudian-input-info-linked > button.claudian-input-info-linked-remove {
+  width: 24px !important;
+  flex: 0 0 24px !important;
+  height: 100% !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-left: 1px solid var(--mp-ink-border-soft) !important;
+  border-radius: 0px !important;
+  background: transparent !important;
+  color: var(--text-muted) !important;
+  box-shadow: none !important;
+}
+.claudian-container .claudian-input-info-linked > button.claudian-input-info-linked-remove:is(:hover, :focus-visible) {
+  background-color: var(--mp-green-deep) !important;
+  color: #F4F2EC !important;
 }
 
 /* Claudian 内部弹出菜单、下拉面板统一 0px 直角与硬边阴影 */
+.claudian-composer-dropdown,
 .claudian-mention-dropdown,
 .claudian-slash-dropdown,
 .claudian-instruction-modal,
@@ -1003,9 +1289,11 @@ button.claudian-session-group-toggle:hover {
 .claudian-ContextMenu,
 .claudian-ask-list,
 .claudian-plan-approval-inline {
+  background-color: var(--background-primary-alt) !important;
   border-radius: 0px !important;
   border: 1.5px solid var(--mp-ink-border) !important;
   box-shadow: 3px 3px 0px var(--mp-green-shadow) !important;
+  z-index: 30;
 }
 
 /* ==============================================================================
@@ -1083,13 +1371,12 @@ button.claudian-session-group-toggle:hover {
   -webkit-box-decoration-break: clone;
 }
 
-/* 普通 Markdown 语法控制符 (.cm-formatting)：不加方块边框，仅保留柔和淡绿背景色与深松绿字色 */
+/* 普通 Markdown 语法控制符 (.cm-formatting)：不加方块边框，仅保留柔和淡绿背景色与深松绿字色（排除列表符号） */
 .markdown-source-view.mod-cm6 .cm-formatting-strong,
 .markdown-source-view.mod-cm6 .cm-formatting-em,
 .markdown-source-view.mod-cm6 .cm-formatting-strikethrough,
 .markdown-source-view.mod-cm6 .cm-formatting-highlight,
-.markdown-source-view.mod-cm6 .cm-formatting-header,
-.markdown-source-view.mod-cm6 .cm-formatting-list {
+.markdown-source-view.mod-cm6 .cm-formatting-header {
   font-family: var(--font-monospace) !important;
   font-weight: 700 !important;
   color: var(--mp-green-deep) !important;
@@ -1101,11 +1388,29 @@ button.claudian-session-group-toggle:hover {
   -webkit-text-stroke: 0px transparent !important;
 }
 
-/* 编辑模式下引用符号 > (.cm-formatting-quote)：深松浓绿背景 + 象牙白反色符号（无边框，与普通标记鲜明区分） */
-.markdown-source-view.mod-cm6 .cm-formatting-quote,
-.markdown-source-view.mod-cm6 .HyperMD-quote .cm-formatting-quote,
-.markdown-source-view.mod-cm6 span.cm-formatting-quote,
-.markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote span.cm-formatting-quote.cm-quote {
+/* 列表符号 (.cm-formatting-list)：始终透明无背景块，避免 Live Preview 与源码模式下圆点/短横带方块 */
+.markdown-source-view.mod-cm6 .cm-formatting-list {
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: var(--mp-green-deep) !important;
+  -webkit-text-stroke: 0px transparent !important;
+}
+
+/* 编辑模式下引用符号 > (.cm-formatting-quote)：
+   Live Preview 非激活行保持纯透明杜绝实心绿块穿帮；仅当前光标激活行或纯源码模式显示深松绿反色印章 */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line:not(.cm-active) .cm-formatting-quote {
+  background-color: transparent !important;
+  color: inherit !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-active .cm-formatting-quote,
+.markdown-source-view.mod-cm6:not(.is-live-preview) .cm-formatting-quote {
   font-family: var(--font-monospace) !important;
   font-weight: 700 !important;
   background-color: #26593F !important;
@@ -1565,7 +1870,83 @@ a.tag,
   background-color: var(--background-primary-alt) !important;
 }
 
-/* Bases 数据库表格：复刻原图右下角纯横向细线分割，无竖向边框 */
+/* Obsidian 1.15 原生 Bases 数据库全视图（Table / Cards / List / Kanban）：
+   以真实原生类名重构，全面落实 0px 瑞士直角网格 + 暖新闻纸 + 松绿强调与硬阴影 */
+.bases-view {
+  background-color: var(--background-primary) !important;
+}
+
+.bases-header {
+  background-color: var(--background-secondary) !important;
+  border-bottom: 1px solid var(--mp-ink-border) !important;
+}
+
+.bases-embed .bases-header .bases-toolbar {
+  opacity: 1 !important;
+}
+
+/* 视图切换钮：0px 直角象牙卡 + 1px 炭黑框 */
+.bases-toolbar .bases-toolbar-views-menu .text-icon-button {
+  background-color: var(--background-primary-alt) !important;
+  border: 1px solid var(--mp-ink-border) !important;
+  border-radius: 0px !important;
+  color: var(--mp-text-strong) !important;
+  font-family: var(--font-monospace) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 4px 10px !important;
+  box-shadow: 2px 2px 0px var(--mp-green-shadow) !important;
+}
+.bases-toolbar .bases-toolbar-views-menu .text-icon-button:hover {
+  background-color: var(--mp-green-tint) !important;
+}
+
+/* 筛选 / 排序 / 属性工具钮 */
+.bases-toolbar .bases-toolbar-item:not(.bases-toolbar-views-menu):not(.bases-toolbar-new-item-menu):not(.bases-toolbar-result-count) .text-icon-button {
+  background-color: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 0px !important;
+  color: var(--text-muted) !important;
+  font-family: var(--font-monospace) !important;
+  font-size: 12px !important;
+  padding: 4px 8px !important;
+  box-shadow: none !important;
+}
+.bases-toolbar .bases-toolbar-item:not(.bases-toolbar-views-menu):not(.bases-toolbar-new-item-menu):not(.bases-toolbar-result-count) .text-icon-button:hover {
+  background-color: var(--mp-green-tint) !important;
+  border-color: var(--mp-ink-border) !important;
+  color: var(--text-normal) !important;
+}
+.bases-toolbar .bases-toolbar-item:not(.bases-toolbar-views-menu):not(.bases-toolbar-new-item-menu) .text-icon-button:is(.is-active, .has-active-menu, [aria-expanded="true"]) {
+  background-color: var(--mp-green-soft) !important;
+  border: 1px solid var(--mp-ink-border) !important;
+  color: var(--mp-text-on-soft) !important;
+}
+
+/* 新建主 CTA：深松浓绿底 + 象牙字 + 0px 硬阴影 */
+.bases-toolbar .bases-toolbar-new-item-menu .text-icon-button {
+  background-color: var(--mp-green-deep) !important;
+  border: 1px solid var(--mp-ink-border) !important;
+  border-radius: 0px !important;
+  color: #F4F2EC !important;
+  --icon-color: #F4F2EC;
+  --icon-color-hover: #F4F2EC;
+  font-family: var(--font-monospace) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 4px 10px !important;
+  box-shadow: 2px 2px 0px var(--mp-green-shadow) !important;
+}
+.bases-toolbar .bases-toolbar-new-item-menu .text-icon-button:hover {
+  background-color: var(--mp-green-deep-hover) !important;
+}
+.bases-toolbar .bases-toolbar-result-count {
+  font-family: var(--font-monospace) !important;
+  font-size: 11.5px !important;
+  color: var(--text-muted) !important;
+}
+
+/* Table 视图：亚麻暖灰表头 + 完整 1px 网格 + 行/首列松绿悬停 */
 .bases-table,
 .bases-thead,
 .bases-tbody,
@@ -1573,28 +1954,54 @@ a.tag,
   border-color: var(--mp-ink-border) !important;
   border-radius: 0px !important;
 }
-.bases-th {
+.bases-thead {
   background-color: var(--background-secondary-alt) !important;
+  box-shadow: inset 0 -1.5px 0 var(--mp-ink-border) !important;
+}
+.bases-thead .bases-td {
+  background-color: var(--background-secondary-alt) !important;
+  box-shadow: -1px 0 0 var(--mp-ink-border-soft) !important;
+}
+.bases-thead .bases-td:hover,
+.bases-thead .bases-td.has-active-menu {
+  background-color: var(--mp-green-tint) !important;
+}
+.bases-table-header-label {
   font-family: var(--font-monospace) !important;
   font-size: 12px !important;
   font-weight: 700 !important;
   color: var(--mp-text-strong) !important;
-  border-bottom: 1.5px solid var(--mp-ink-border) !important;
-  border-left: none !important;
-  border-right: none !important;
-  padding: 7px 12px !important;
+  padding-inline: 10px !important;
 }
-.bases-td {
+.bases-tbody {
+  background-color: var(--background-primary-alt) !important;
+  box-shadow: 0 1px 0 var(--mp-ink-border) !important;
+}
+.bases-tbody .bases-tr {
+  box-shadow: 0 -1px 0 var(--mp-ink-border-soft) !important;
+}
+.bases-tbody .bases-tr:hover {
+  background-color: var(--background-modifier-hover) !important;
+}
+.bases-tbody .bases-tr:hover .bases-td:first-child {
+  background-color: var(--mp-green-soft) !important;
+}
+.bases-tbody .bases-td {
+  box-shadow: -1px 0 0 var(--mp-ink-border-soft) !important;
   font-size: 12.5px !important;
-  border-bottom: 1px solid var(--mp-ink-border-soft) !important;
-  border-left: none !important;
-  border-right: none !important;
-  padding: 7px 12px !important;
+  color: var(--text-normal) !important;
 }
-
-/* Bases 文件名链接：复刻原图右下角浓绿粗底线样式 */
+.bases-tbody .bases-td:focus-within {
+  background-color: var(--background-primary-alt) !important;
+  box-shadow: inset 0 0 0 1.5px var(--mp-green-deep) !important;
+}
+.bases-table-cell .bases-rendered-value {
+  padding: 6px 10px !important;
+}
 .bases-td a,
 .bases-file-link,
+.bases-table-cell .metadata-link,
+.bases-table-cell a.internal-link,
 .bases-table .internal-link {
   color: var(--text-normal) !important;
   font-weight: 600 !important;
@@ -1603,13 +2010,109 @@ a.tag,
   text-decoration-thickness: 2px !important;
   text-underline-offset: 2px !important;
 }
-
-/* Bases 时间与数字列：强制等宽对齐 */
 .bases-td:not(:first-child) {
   font-family: var(--font-monospace) !important;
   font-size: 11.5px !important;
   color: var(--text-muted) !important;
   font-variant-numeric: tabular-nums !important;
+}
+.bases-td .bases-metadata-value .clickable-icon {
+  background-color: var(--background-primary-alt) !important;
+  border: 1px solid var(--mp-ink-border) !important;
+  border-radius: 0px !important;
+  color: var(--text-normal) !important;
+  box-shadow: 2px 2px 0px var(--mp-green-shadow) !important;
+}
+.bases-td .bases-metadata-value .clickable-icon:hover {
+  background-color: var(--mp-green-tint) !important;
+}
+.bases-table-footer {
+  background-color: var(--background-secondary) !important;
+  border-top: 1px solid var(--mp-ink-border) !important;
+}
+.bases-table-summary-cell:hover,
+.bases-table-summary-cell.has-active-menu {
+  background-color: var(--mp-green-tint) !important;
+}
+
+/* Cards 卡片视图：0px 象牙纸卡 + 1px 墨框 + 亮绿硬阴影 */
+.bases-cards-item {
+  background-color: var(--background-primary-alt) !important;
+  border: 1px solid var(--mp-ink-border) !important;
+  border-radius: 0px !important;
+  box-shadow: var(--mp-hard-shadow-sm) var(--mp-hard-shadow-sm) 0px var(--mp-green-shadow) !important;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease !important;
+}
+.bases-cards-item .bases-cards-cover {
+  background-color: var(--background-secondary) !important;
+  border-bottom: 1px solid var(--mp-ink-border) !important;
+}
+.bases-cards-item:hover {
+  background-color: var(--mp-green-tint) !important;
+  transform: translate(-1px, -1px) !important;
+  box-shadow: var(--mp-hard-shadow-size) var(--mp-hard-shadow-size) 0px var(--mp-green-deep) !important;
+}
+.bases-cards-property.mod-title {
+  color: var(--mp-text-strong) !important;
+  font-weight: 700 !important;
+}
+.bases-cards-label {
+  font-family: var(--font-monospace) !important;
+  color: var(--text-muted) !important;
+}
+
+/* List 列表视图 */
+.bases-list-item {
+  border-radius: 0px !important;
+  border-left: 3px solid transparent !important;
+  padding-inline-end: 10px !important;
+}
+.bases-list-item:hover {
+  background-color: var(--mp-green-tint) !important;
+  border-left-color: var(--mp-green-deep) !important;
+}
+.bases-list-item a.internal-link {
+  color: var(--text-normal) !important;
+  text-decoration: underline !important;
+  text-decoration-color: var(--mp-green-deep) !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 2px !important;
+}
+
+/* Kanban 看板视图 */
+.bases-kanban-column {
+  background-color: var(--background-secondary) !important;
+  border: 1px solid var(--mp-ink-border) !important;
+  border-radius: 0px !important;
+}
+.bases-kanban-card {
+  background-color: var(--background-primary-alt) !important;
+  border: 1px solid var(--mp-ink-border) !important;
+  border-radius: 0px !important;
+  box-shadow: var(--mp-hard-shadow-sm) var(--mp-hard-shadow-sm) 0px var(--mp-green-shadow) !important;
+}
+.bases-kanban-card:hover {
+  background-color: var(--mp-green-tint) !important;
+  box-shadow: var(--mp-hard-shadow-size) var(--mp-hard-shadow-size) 0px var(--mp-green-deep) !important;
+}
+
+/* Bases 工具栏弹出菜单 */
+.bases-toolbar-menu {
+  background-color: var(--background-primary-alt) !important;
+  border: 1px solid var(--mp-ink-border) !important;
+  border-radius: 0px !important;
+  box-shadow: var(--mp-hard-shadow-size) var(--mp-hard-shadow-size) 0px var(--mp-green-shadow) !important;
+}
+.bases-toolbar-menu-item {
+  border-radius: 0px !important;
+  color: var(--text-normal) !important;
+}
+.bases-toolbar-menu-item:hover {
+  background-color: var(--mp-green-tint) !important;
+}
+.bases-toolbar-menu-item.mod-active {
+  background-color: var(--mp-green-soft) !important;
+  color: var(--mp-text-on-soft) !important;
 }
 
 /* ==============================================================================
@@ -1825,10 +2328,15 @@ button.mod-cta:active {
   box-shadow: 0px 0px 0px transparent !important;
 }
 
-/* --- 7.2 开关按钮 (Toggle Switch) 与拖动条滑块 (Range Slider)：全整数像素微倒角矩形拨片 --- */
-.checkbox-container {
+/* --- 7.2 开关按钮 (Toggle Switch) 与拖动条滑块 (Range Slider)：全场景锁定机械矩形拨片，覆写 Obsidian 1.15 .setting-group.mod-list 压扁错位 --- */
+.checkbox-container,
+.modal .checkbox-container,
+body:not(.is-mobile) .setting-group.mod-list .checkbox-container {
   width: 42px !important;
+  min-width: 42px !important;
   height: 22px !important;
+  min-height: 22px !important;
+  flex-shrink: 0 !important;
   border-radius: 2px !important;
   border: 2px solid var(--mp-ink-border) !important;
   background-color: var(--background-secondary-alt) !important;
@@ -1839,39 +2347,55 @@ button.mod-cta:active {
   transition: background-color 0.12s ease, box-shadow 0.12s ease !important;
 }
 
-.checkbox-container::before {
+.checkbox-container::before,
+body:not(.is-mobile) .setting-group.mod-list .checkbox-container::before {
   display: none !important;
 }
 
-/* 开关内部滑块：全整数坐标 (top: 2px, left: 2px, 16x14) 杜绝亚像素模糊 */
-.checkbox-container::after {
+/* 开关内部滑块：top: 50% + translate3d(..., -50%, 0) 数学绝对居中，杜绝插件列表下沉掉轨 */
+.checkbox-container::after,
+.modal .checkbox-container::after,
+body:not(.is-mobile) .setting-group.mod-list .checkbox-container::after {
   width: 16px !important;
   height: 14px !important;
   border-radius: 1.5px !important;
   background-color: var(--background-primary-alt) !important;
   border: 1.5px solid var(--mp-ink-border) !important;
   box-shadow: none !important;
-  top: 2px !important;
+  top: 50% !important;
   left: 2px !important;
   margin: 0 !important;
   box-sizing: border-box !important;
-  transform: translate3d(0, 0, 0) !important;
+  transform: translate3d(0, -50%, 0) !important;
   transition: transform 0.12s cubic-bezier(0.2, 0.85, 0.32, 1.2), background-color 0.12s ease !important;
 }
 
-.checkbox-container.is-enabled {
+.checkbox-container:active::after,
+body:not(.is-mobile) .setting-group.mod-list .checkbox-container:active::after {
+  width: 16px !important;
+  transform: translate3d(0, -50%, 0) !important;
+}
+
+.checkbox-container.is-enabled,
+.modal .checkbox-container.is-enabled,
+body:not(.is-mobile) .setting-group.mod-list .checkbox-container.is-enabled {
   background-color: var(--mp-green-deep) !important;
   border-color: var(--mp-ink-border) !important;
   box-shadow: 2px 2px 0px var(--mp-green-shadow) !important;
 }
 
-.checkbox-container.is-enabled::after {
+.checkbox-container.is-enabled::after,
+.modal .checkbox-container.is-enabled::after,
+body:not(.is-mobile) .setting-group.mod-list .checkbox-container.is-enabled::after,
+.checkbox-container.is-enabled:active::after,
+body:not(.is-mobile) .setting-group.mod-list .checkbox-container.is-enabled:active::after {
   background-color: #F4F2EC !important;
   border-color: var(--mp-ink-border) !important;
-  transform: translate3d(18px, 0, 0) !important;
+  transform: translate3d(18px, -50%, 0) !important;
 }
 
-.checkbox-container:hover::after {
+.checkbox-container:hover::after,
+body:not(.is-mobile) .setting-group.mod-list .checkbox-container:hover::after {
   background-color: #FFFFFF !important;
 }
 
@@ -1992,7 +2516,7 @@ body.preset-songti-serif,
 body.preset-notion-serif,
 .preset-notion-serif {
   --font-text-theme: var(--mp-font-songti-stack);
-  --font-text: var(--font-text-override), var(--mp-font-songti-stack);
+  --font-text: var(--mp-font-songti-stack);
   --line-height-normal: 1.68;
 }
 body.mp-font-songti .markdown-rendered,
@@ -2012,7 +2536,18 @@ body.preset-notion-serif .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-cod
 .preset-notion-serif .markdown-rendered,
 .preset-notion-serif .markdown-source-view.mod-cm6 .cm-content,
 .preset-notion-serif .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) {
-  font-family: var(--font-text-override), var(--mp-font-songti-stack) !important;
+  font-family: var(--mp-font-songti-stack) !important;
+  font-variant-east-asian: full-width;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 书卷衬线模式下取消黑体描边防宋体粗体笔锋发糊，并严格保持代码区走等宽字体 */
+:is(body.mp-font-songti, body.preset-songti-serif, body.preset-notion-serif) :is(.markdown-rendered strong, .markdown-source-view.mod-cm6 .cm-strong) {
+  -webkit-text-stroke: 0px transparent !important;
+}
+:is(body.mp-font-songti, body.preset-songti-serif, body.preset-notion-serif) :is(.markdown-rendered pre, .markdown-rendered pre code, .markdown-rendered :not(pre) > code, .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock, .markdown-source-view.mod-cm6 .cm-inline-code) {
+  font-family: var(--font-monospace) !important;
+  font-variant-east-asian: normal !important;
 }
 
 /* 悬浮预览卡 (Hover Popover)：完整微缩比例排版，避免预览卡内大标题与内边距撑满窗口 */
@@ -2068,4 +2603,464 @@ body .popover.hover-popover .callout {
   padding: 8px 12px !important;
   margin: 0.6em 0 !important;
   font-size: 12.5px !important;
+}
+
+/* ==============================================================================
+   9. 空标签页快捷动作按钮统一（0px 瑞士直角等宽 × 松绿硬阴影）
+   消除 Obsidian 1.15 原生大圆角胶囊 (mod-pill) 与 Excalidraw 等插件注入按钮的割裂
+   ============================================================================== */
+.empty-state-action-list {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  min-width: 228px !important;
+  max-width: 100% !important;
+  margin-top: 16px !important;
+}
+
+.empty-state-action-list .empty-state-action,
+.empty-state-action-list button.empty-state-action,
+.empty-state-action-list .text-icon-button.mod-pill.empty-state-action {
+  appearance: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  width: 100% !important;
+  min-height: 38px !important;
+  height: 38px !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  box-sizing: border-box !important;
+  background-color: var(--background-primary-alt) !important;
+  color: var(--text-normal) !important;
+  border: 1px solid var(--mp-ink-border) !important;
+  border-radius: 0px !important;
+  box-shadow: var(--mp-hard-shadow-sm) var(--mp-hard-shadow-sm) 0px var(--mp-green-shadow) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  text-align: left !important;
+  cursor: pointer !important;
+  transition: transform 0.1s ease, background-color 0.1s ease, box-shadow 0.1s ease !important;
+}
+
+.empty-state-action-list .empty-state-action:hover,
+.empty-state-action-list button.empty-state-action:hover,
+.empty-state-action-list .text-icon-button.mod-pill.empty-state-action:hover {
+  background-color: var(--mp-green-tint) !important;
+  color: var(--mp-text-strong) !important;
+  transform: translate(-1px, -1px) !important;
+  box-shadow: var(--mp-hard-shadow-size) var(--mp-hard-shadow-size) 0px var(--mp-green-deep) !important;
+}
+
+.empty-state-action-list .empty-state-action:focus-visible,
+.empty-state-action-list button.empty-state-action:focus-visible {
+  outline: 2px solid var(--mp-green-deep) !important;
+  outline-offset: 2px !important;
+}
+
+.empty-state-action-list .empty-state-action .text-button-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 16px !important;
+  width: 16px !important;
+  height: 16px !important;
+  color: var(--mp-green-deep) !important;
+}
+
+.empty-state-action-list .empty-state-action .text-button-icon svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.empty-state-action-list .empty-state-action .text-button-label {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  color: inherit !important;
+  white-space: nowrap !important;
+}
+
+.empty-state-action-list .empty-state-action :is(kbd, .hotkey, .setting-hotkey, .text-button-hotkey, .empty-state-action-hotkey, .mod-hotkey),
+.empty-state-action-list .empty-state-action > span:not(.text-button-icon):not(.text-button-label) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  height: 22px !important;
+  margin-inline-start: auto !important;
+  padding: 0 6px !important;
+  background-color: var(--background-secondary) !important;
+  color: var(--text-muted) !important;
+  border: 1px solid var(--mp-ink-border-soft) !important;
+  border-radius: 0px !important;
+  box-shadow: none !important;
+  font-family: var(--font-monospace) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+}
+
+/* ==============================================================================
+   10. 简约线条默认图标套件与 Iconize 轨道整合（移植自 Notion-HC v0.3.4）
+   - 10 枚 16×16 等粗圆端 SVG Mask 图标，自动随浅/暗苔藓双模着色
+   - 文件树：文章填满 -20px 槽位，文件夹采用方式 B（平时显示文件夹图标，悬停原位切折叠箭头）
+   - 深度收编 Iconize (.iconize-icon) 至同一 -20px 图标轨 + 首行行高光学中线对齐
+   - 同步覆盖顶部 Tab、面包屑、⌘O 快速切换、[[ 双链补全（排除 ⌘P 命令面板）与右键菜单文档图标
+   ============================================================================== */
+:is(.theme-light, .theme-dark) {
+  --mp-icon-page: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 2.25h5.8L12.5 5.45v8.3a.75.75 0 0 1-.75.75h-8.25a.75.75 0 0 1-.75-.75V3a.75.75 0 0 1 .75-.75Z'/%3E%3Cpath d='M9.2 2.4v3.1h3.1'/%3E%3Cpath d='M5.2 8.1h5.6M5.2 10.3h5.6M5.2 12.5h3.5'/%3E%3C/svg%3E");
+  --mp-icon-file: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 2.25h5.8L12.5 5.45v8.3a.75.75 0 0 1-.75.75h-8.25a.75.75 0 0 1-.75-.75V3a.75.75 0 0 1 .75-.75Z'/%3E%3Cpath d='M9.2 2.4v3.1h3.1'/%3E%3C/svg%3E");
+  --mp-icon-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.25 4.25a1 1 0 0 1 1-1h3.1l1.2 1.4h5.2a1 1 0 0 1 1 1v6.6a1 1 0 0 1-1 1h-9.5a1 1 0 0 1-1-1v-8Z'/%3E%3C/svg%3E");
+  --mp-icon-folder-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.25 12.25v-8a1 1 0 0 1 1-1h2.85l1.15 1.35h4.75a1 1 0 0 1 1 1V7'/%3E%3Cpath d='M2.25 12.25l1.35-4.7a.85.85 0 0 1 .82-.6h9.08a.75.75 0 0 1 .72.97l-1.22 4.33a1 1 0 0 1-.96.72H3.15a.9.9 0 0 1-.9-.72Z'/%3E%3C/svg%3E");
+  --mp-icon-database: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.25' y='2.75' width='11.5' height='10.5' rx='1.5'/%3E%3Cpath d='M2.5 6.1h11M6.3 6.2v6.9M2.5 9.6h11'/%3E%3C/svg%3E");
+  --mp-icon-canvas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.25' y='2.5' width='4.6' height='4.6' rx='1'/%3E%3Crect x='9.15' y='2.5' width='4.6' height='4.6' rx='1'/%3E%3Crect x='2.25' y='9' width='4.6' height='4.6' rx='1'/%3E%3Crect x='9.15' y='9' width='4.6' height='4.6' rx='1'/%3E%3C/svg%3E");
+  --mp-icon-drawing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.3 2.6l2.1 2.1-7.2 7.2-2.8.7.7-2.8 7.2-7.2Z'/%3E%3Cpath d='M9.8 4.1l2.1 2.1'/%3E%3C/svg%3E");
+  --mp-icon-pdf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 2.25h5.8L12.5 5.45v8.3a.75.75 0 0 1-.75.75h-8.25a.75.75 0 0 1-.75-.75V3a.75.75 0 0 1 .75-.75Z'/%3E%3Cpath d='M9.2 2.4v3.1h3.1'/%3E%3Crect x='4.8' y='8.6' width='6.4' height='3.2' rx='0.6'/%3E%3C/svg%3E");
+  --mp-icon-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.25' y='2.75' width='11.5' height='10.5' rx='1.5'/%3E%3Ccircle cx='5.7' cy='6' r='1'/%3E%3Cpath d='M2.6 11.4l3-2.9 2.2 2.1 2.1-1.9 3.5 2.9'/%3E%3C/svg%3E");
+  --mp-icon-media: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.25' y='2.75' width='11.5' height='10.5' rx='1.5'/%3E%3Cpath d='M6.6 5.6l4 2.4-4 2.4V5.6Z'/%3E%3C/svg%3E");
+}
+
+/* 10.1 左侧文件树、书签与 Iconize 轨道统一 */
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) :is(.nav-file-title, .nav-folder-title) {
+  align-items: flex-start;
+}
+
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-file-title:not(:has(.iconize-icon)):not(:has(.tree-item-icon))::before {
+  content: "";
+  display: inline-block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: calc(1em * var(--line-height-tight, 1.35));
+  margin-inline-start: -20px;
+  margin-inline-end: 4px;
+  align-self: flex-start;
+  margin-top: 0;
+  background-color: var(--text-muted);
+  mask-image: var(--mp-icon-page);
+  -webkit-mask-image: var(--mp-icon-page);
+  mask-size: 16px 16px;
+  -webkit-mask-size: 16px 16px;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: center calc(50% - 0.5px);
+  -webkit-mask-position: center calc(50% - 0.5px);
+  transition: background-color 80ms ease;
+}
+
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-file-title:not(:has(.iconize-icon)):not(:has(.tree-item-icon)):is(:hover, .is-active, .is-selected)::before {
+  background-color: var(--mp-green-deep);
+}
+
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-file-title[data-path$=".base"]:not(:has(.iconize-icon)):not(:has(.tree-item-icon))::before {
+  mask-image: var(--mp-icon-database);
+  -webkit-mask-image: var(--mp-icon-database);
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-file-title[data-path$=".canvas"]:not(:has(.iconize-icon)):not(:has(.tree-item-icon))::before {
+  mask-image: var(--mp-icon-canvas);
+  -webkit-mask-image: var(--mp-icon-canvas);
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-file-title:is([data-path$=".excalidraw.md"], [data-path$=".excalidraw"]):not(:has(.iconize-icon)):not(:has(.tree-item-icon))::before {
+  mask-image: var(--mp-icon-drawing);
+  -webkit-mask-image: var(--mp-icon-drawing);
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-file-title:is([data-path$=".pdf"], [data-path$=".PDF"]):not(:has(.iconize-icon)):not(:has(.tree-item-icon))::before {
+  mask-image: var(--mp-icon-pdf);
+  -webkit-mask-image: var(--mp-icon-pdf);
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-file-title:is([data-path$=".png"], [data-path$=".jpg"], [data-path$=".jpeg"], [data-path$=".webp"], [data-path$=".gif"], [data-path$=".svg"], [data-path$=".avif"], [data-path$=".PNG"], [data-path$=".JPG"], [data-path$=".JPEG"]):not(:has(.iconize-icon)):not(:has(.tree-item-icon))::before {
+  mask-image: var(--mp-icon-image);
+  -webkit-mask-image: var(--mp-icon-image);
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-file-title:is([data-path$=".mp3"], [data-path$=".wav"], [data-path$=".m4a"], [data-path$=".ogg"], [data-path$=".flac"], [data-path$=".mp4"], [data-path$=".mov"], [data-path$=".webm"]):not(:has(.iconize-icon)):not(:has(.tree-item-icon))::before {
+  mask-image: var(--mp-icon-media);
+  -webkit-mask-image: var(--mp-icon-media);
+}
+
+/* 文件夹（方式 B）：平时显示合拢/展开线条文件夹图标，悬停原位切折叠箭头 */
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:not(:has(.iconize-icon)) .nav-folder-collapse-indicator {
+  height: calc(1em * var(--line-height-tight, 1.35));
+  margin-top: 0;
+  align-items: center;
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:not(:has(.iconize-icon)) .nav-folder-collapse-indicator > svg {
+  opacity: 0;
+  transition: opacity 90ms ease;
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:not(:has(.iconize-icon)) .nav-folder-collapse-indicator::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-0.5px);
+  background-color: var(--text-muted);
+  mask-image: var(--mp-icon-folder-open);
+  -webkit-mask-image: var(--mp-icon-folder-open);
+  mask-size: 16px 16px;
+  -webkit-mask-size: 16px 16px;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-position: center;
+  opacity: 1;
+  transition: opacity 90ms ease, background-color 80ms ease;
+  pointer-events: none;
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root).is-collapsed > .nav-folder-title:not(:has(.iconize-icon)) .nav-folder-collapse-indicator::after {
+  mask-image: var(--mp-icon-folder);
+  -webkit-mask-image: var(--mp-icon-folder);
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:not(:has(.iconize-icon)):is(:hover, .is-being-dragged-over) .nav-folder-collapse-indicator::after {
+  opacity: 0;
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:not(:has(.iconize-icon)):is(:hover, .is-being-dragged-over) .nav-folder-collapse-indicator > svg {
+  opacity: 1;
+  color: var(--mp-green-deep);
+}
+
+/* Iconize (obsidian-icon-folder) 统一收编至 -20px 轨道 + 悬停切折叠箭头 */
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) :is(.nav-file-title, .nav-folder-title) > .iconize-icon {
+  flex: 0 0 16px !important;
+  width: 16px !important;
+  height: calc(1em * var(--line-height-tight, 1.35)) !important;
+  min-width: 16px !important;
+  margin: 0 !important;
+  margin-inline-start: -20px !important;
+  margin-inline-end: 4px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: flex-start !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+  transform: translateY(-0.5px);
+  box-sizing: border-box !important;
+  transition: opacity 90ms ease;
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) :is(.nav-file-title, .nav-folder-title) > .iconize-icon svg {
+  width: 16px !important;
+  height: 16px !important;
+  display: block;
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:has(> .iconize-icon) .nav-folder-collapse-indicator {
+  height: calc(1em * var(--line-height-tight, 1.35));
+  margin-top: 0;
+  align-items: center;
+  z-index: 2;
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:has(> .iconize-icon) .nav-folder-collapse-indicator > svg {
+  opacity: 0;
+  transition: opacity 90ms ease;
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:has(> .iconize-icon):is(:hover, .is-being-dragged-over) > .iconize-icon {
+  opacity: 0;
+  pointer-events: none;
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:has(> .iconize-icon):is(:hover, .is-being-dragged-over) .nav-folder-collapse-indicator > svg {
+  opacity: 1;
+  color: var(--mp-green-deep);
+}
+
+/* 书签面板文件项对齐 */
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .workspace-leaf-content[data-type="bookmarks"] .tree-item-self:not(.mod-collapsible):not(:has(.iconize-icon)):not(:has(.tree-item-icon))::before {
+  content: "";
+  display: inline-block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: calc(1em * var(--line-height-tight, 1.35));
+  margin-inline-start: -20px;
+  margin-inline-end: 4px;
+  align-self: flex-start;
+  margin-top: 0;
+  background-color: var(--text-muted);
+  mask-image: var(--mp-icon-page);
+  -webkit-mask-image: var(--mp-icon-page);
+  mask-size: 16px 16px;
+  -webkit-mask-size: 16px 16px;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: center calc(50% - 0.5px);
+  -webkit-mask-position: center calc(50% - 0.5px);
+}
+
+/* 10.2 顶栏 Tab、页头面包屑、快捷弹窗与右键菜单默认图标 */
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) .workspace-split.mod-root .workspace-tab-header[data-type="markdown"] .workspace-tab-header-inner-icon {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  margin-inline-end: 5px;
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) .workspace-split.mod-root .workspace-tab-header:is([data-type="markdown"], [data-type="bases"], [data-type="canvas"], [data-type="excalidraw"], [data-type="pdf"], [data-type="image"]):not(:has(.iconize-icon)) .workspace-tab-header-inner-icon > svg {
+  display: none;
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) .workspace-split.mod-root .workspace-tab-header:is([data-type="markdown"], [data-type="bases"], [data-type="canvas"], [data-type="excalidraw"], [data-type="pdf"], [data-type="image"]):not(:has(.iconize-icon)) .workspace-tab-header-inner-icon::before {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 14px;
+  background-color: currentColor;
+  mask-image: var(--mp-icon-page);
+  -webkit-mask-image: var(--mp-icon-page);
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-position: center;
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) .workspace-split.mod-root .workspace-tab-header[data-type="bases"]:not(:has(.iconize-icon)) .workspace-tab-header-inner-icon::before {
+  mask-image: var(--mp-icon-database);
+  -webkit-mask-image: var(--mp-icon-database);
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) .workspace-split.mod-root .workspace-tab-header[data-type="canvas"]:not(:has(.iconize-icon)) .workspace-tab-header-inner-icon::before {
+  mask-image: var(--mp-icon-canvas);
+  -webkit-mask-image: var(--mp-icon-canvas);
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) .workspace-split.mod-root .workspace-tab-header[data-type="excalidraw"]:not(:has(.iconize-icon)) .workspace-tab-header-inner-icon::before {
+  mask-image: var(--mp-icon-drawing);
+  -webkit-mask-image: var(--mp-icon-drawing);
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) .workspace-split.mod-root .workspace-tab-header[data-type="pdf"]:not(:has(.iconize-icon)) .workspace-tab-header-inner-icon::before {
+  mask-image: var(--mp-icon-pdf);
+  -webkit-mask-image: var(--mp-icon-pdf);
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) .workspace-split.mod-root .workspace-tab-header[data-type="image"]:not(:has(.iconize-icon)) .workspace-tab-header-inner-icon::before {
+  mask-image: var(--mp-icon-image);
+  -webkit-mask-image: var(--mp-icon-image);
+}
+
+/* 页头面包屑与文档标题前图标 */
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) .workspace-leaf-content .view-header-title-parent .view-header-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) .workspace-leaf-content .view-header-title-parent .view-header-breadcrumb:not(:has(.iconize-icon))::before {
+  content: "";
+  display: inline-block;
+  flex: 0 0 13px;
+  width: 13px;
+  height: 13px;
+  background-color: var(--text-muted);
+  mask-image: var(--mp-icon-folder);
+  -webkit-mask-image: var(--mp-icon-folder);
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-position: center;
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) .workspace-leaf-content:is([data-type="markdown"], [data-type="bases"], [data-type="canvas"], [data-type="excalidraw"], [data-type="pdf"], [data-type="image"]) .view-header-title-parent {
+  display: inline-flex;
+  align-items: center;
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) .workspace-leaf-content:is([data-type="markdown"], [data-type="bases"], [data-type="canvas"], [data-type="excalidraw"], [data-type="pdf"], [data-type="image"]) .view-header-title-parent:empty {
+  display: inline-flex !important;
+  flex: 0 0 auto;
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) .workspace-leaf-content:is([data-type="markdown"], [data-type="bases"], [data-type="canvas"], [data-type="excalidraw"], [data-type="pdf"], [data-type="image"]) .view-header-title-parent .view-header-breadcrumb-separator:last-of-type {
+  margin-inline-end: 4px;
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) .workspace-leaf-content:is([data-type="markdown"], [data-type="bases"], [data-type="canvas"], [data-type="excalidraw"], [data-type="pdf"], [data-type="image"]) .view-header-title-parent::after {
+  content: "";
+  display: inline-block;
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  margin-inline-end: 5px;
+  background-color: var(--mp-green-deep);
+  mask-image: var(--mp-icon-page);
+  -webkit-mask-image: var(--mp-icon-page);
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-position: center;
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) .workspace-leaf-content[data-type="bases"] .view-header-title-parent::after {
+  mask-image: var(--mp-icon-database);
+  -webkit-mask-image: var(--mp-icon-database);
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) .workspace-leaf-content[data-type="canvas"] .view-header-title-parent::after {
+  mask-image: var(--mp-icon-canvas);
+  -webkit-mask-image: var(--mp-icon-canvas);
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) .workspace-leaf-content[data-type="excalidraw"] .view-header-title-parent::after {
+  mask-image: var(--mp-icon-drawing);
+  -webkit-mask-image: var(--mp-icon-drawing);
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) .workspace-leaf-content[data-type="pdf"] .view-header-title-parent::after {
+  mask-image: var(--mp-icon-pdf);
+  -webkit-mask-image: var(--mp-icon-pdf);
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) .workspace-leaf-content[data-type="image"] .view-header-title-parent::after {
+  mask-image: var(--mp-icon-image);
+  -webkit-mask-image: var(--mp-icon-image);
+}
+
+/* ⌘O 快速切换弹窗与 [[ 双链补全菜单（精准排除 ⌘P 命令面板） */
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) :is(.prompt, .suggestion-container) .suggestion-item.mod-complex:has(> .suggestion-content > .suggestion-note):not(:has(.suggestion-prefix)):not(:has(.suggestion-icon)):not(:has(.iconize-icon)) {
+  align-items: center;
+  gap: 8px;
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) :is(.prompt, .suggestion-container) .suggestion-item.mod-complex:has(> .suggestion-content > .suggestion-note):not(:has(.suggestion-prefix)):not(:has(.suggestion-icon)):not(:has(.iconize-icon))::before {
+  content: "";
+  display: inline-block;
+  flex: 0 0 15px;
+  width: 15px;
+  height: 15px;
+  background-color: var(--text-muted);
+  mask-image: var(--mp-icon-page);
+  -webkit-mask-image: var(--mp-icon-page);
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-position: center;
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) :is(.prompt, .suggestion-container) .suggestion-item.mod-complex.is-selected:has(> .suggestion-content > .suggestion-note):not(:has(.suggestion-prefix)):not(:has(.suggestion-icon)):not(:has(.iconize-icon))::before {
+  background-color: var(--mp-green-deep);
+}
+
+/* 右键上下文菜单 & 三点菜单文档类图标对齐 */
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) .menu .menu-item .menu-item-icon:has(> svg:is(.lucide-file, .lucide-file-text, .lucide-folder, .lucide-folder-open, .lucide-table, .lucide-database)) > svg {
+  display: none;
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) .menu .menu-item .menu-item-icon:has(> svg:is(.lucide-file, .lucide-file-text, .lucide-folder, .lucide-folder-open, .lucide-table, .lucide-database))::before {
+  content: "";
+  display: block;
+  width: 15px;
+  height: 15px;
+  background-color: currentColor;
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-position: center;
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) .menu .menu-item .menu-item-icon:has(> svg:is(.lucide-file, .lucide-file-text))::before {
+  mask-image: var(--mp-icon-page);
+  -webkit-mask-image: var(--mp-icon-page);
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) .menu .menu-item .menu-item-icon:has(> svg.lucide-folder)::before {
+  mask-image: var(--mp-icon-folder);
+  -webkit-mask-image: var(--mp-icon-folder);
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) .menu .menu-item .menu-item-icon:has(> svg.lucide-folder-open)::before {
+  mask-image: var(--mp-icon-folder-open);
+  -webkit-mask-image: var(--mp-icon-folder-open);
+}
+body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) .menu .menu-item .menu-item-icon:has(> svg:is(.lucide-table, .lucide-database))::before {
+  mask-image: var(--mp-icon-database);
+  -webkit-mask-image: var(--mp-icon-database);
 }
