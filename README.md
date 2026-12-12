@@ -53,6 +53,9 @@
 
 See [CHANGELOG.md](CHANGELOG.md) for full details.
 
+- **`v1.1.1` (2026-12-12)** — **Obsidian 1.15+ Folder Icon Fix & Right-Sidebar Full-Width Status Bar (Obsidian 1.15+ 文件夹图标兼容修复与状态栏右侧边栏全宽停靠)**:
+  - **Obsidian 1.15+ Folder Icon Compatibility**: Extended folder line-icon and Iconize hover-chevron selectors to support Obsidian 1.15+ `.collapse-icon`, explicit `opacity: 1`, `.is-collapsed`, and drag-over states.
+  - **Right-Sidebar Full-Width Status Bar**: Docked `.status-bar` cleanly across the full width beneath the expanded right sidebar via CSS Anchor Positioning (`0px` ink borders, reserves space beneath Claudian and other side panels), automatically restoring when the right sidebar collapses.
 - **`v1.1.0` (2026-12-08)** — **Obsidian 1.15 Full Compatibility, IBM Carbon Claudian Grid & Default Line Icon Kit (Obsidian 1.15 全视图适配、IBM Carbon 瑞士直角 Claudian 面板与默认线条图标套件)**:
   - **Obsidian 1.15.1 Core Fixes**: Rewrote native `Bases` styling (Table / Cards / List / Kanban, toolbar views, CTA & menus) using authentic 1.15 `.bases-*` classes; hardened `.setting-group.mod-list .checkbox-container` mechanical toggle alignment; removed background blocks from `.cm-formatting-list` bullets and restricted `.cm-formatting-quote` (`>`) pine-green badges to active Live Preview lines & Source Mode; locked opaque ribbon color on macOS dark translucent windows.
   - **IBM Carbon Swiss-Grid Claudian Upgrade**: Added permanent `1px` vertical divider on `.claudian-session-resizer`, active session `3px` pine-green accent bar, flush-mounted `0px` tab strip, three-tier divided composer with `overflow: visible` popover protection, and left `2px` pine-green Dismissible Tags (with `:empty` slot hiding).

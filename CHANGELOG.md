@@ -4,6 +4,16 @@ All notable changes to **`chuanban-green`（松绿记事本）** are documented 
 
 ---
 
+## [1.1.1] - 2026-12-12
+
+### Added & Fixed / 新增与修复
+- **Obsidian 1.15+ Folder Icon Compatibility Fix（Obsidian 1.15+ 文件夹默认图标兼容修复）**:
+  - Updated default folder line-icon & Iconize folder rules to match both `.collapse-icon` (Obsidian 1.15+) and legacy `.nav-folder-collapse-indicator`, enforced `opacity: 1`, and added `.is-collapsed` / `.is-being-dragged-over` selector compatibility.
+- **Right-Sidebar Full-Width Docked Status Bar（右下方状态栏：右侧边栏全宽停靠）**:
+  - Anchored `.status-bar` across the full width beneath the expanded right sidebar using CSS Anchor Positioning (`--ob-right-sidebar`) with `0px` crisp ink borders so it sits cleanly below Claudian and other right-sidebar panels, automatically restoring when the right sidebar collapses.
+
+---
+
 ## [1.1.0] - 2026-12-08
 
 ### Added / 新增

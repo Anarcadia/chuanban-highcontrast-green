@@ -1,7 +1,7 @@
 /* ==============================================================================
    chuanban-green (松绿记事本) — Botanical Editorial Neo-Brutalism Theme for Obsidian
    Author: chuanban (https://github.com/Anarcadia)
-   Version: 1.1.0
+   Version: 1.1.1
    License: MIT
    Description: 「松绿记事本」暖调纸媒新粗野主义 (Warm Editorial Neo-Brutalism) 独立主题。
                 复刻「直角高对比 1px 外露黑框网格 + 三阶灰调印刷纸张底色 + 黑粗体排版 +
@@ -2779,17 +2779,19 @@ body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-file-title:is([data-p
   -webkit-mask-image: var(--mp-icon-media);
 }
 
-/* 文件夹（方式 B）：平时显示合拢/展开线条文件夹图标，悬停原位切折叠箭头 */
-body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:not(:has(.iconize-icon)) .nav-folder-collapse-indicator {
+/* 文件夹（方式 B）：平时显示合拢/展开线条文件夹图标，悬停原位切折叠箭头
+   兼容 Obsidian 1.15+ (.collapse-icon) 与旧版 (.nav-folder-collapse-indicator) */
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:not(:has(.iconize-icon)) :is(.collapse-icon, .nav-folder-collapse-indicator) {
   height: calc(1em * var(--line-height-tight, 1.35));
   margin-top: 0;
   align-items: center;
+  opacity: 1;
 }
-body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:not(:has(.iconize-icon)) .nav-folder-collapse-indicator > svg {
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:not(:has(.iconize-icon)) :is(.collapse-icon, .nav-folder-collapse-indicator) > svg {
   opacity: 0;
   transition: opacity 90ms ease;
 }
-body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:not(:has(.iconize-icon)) .nav-folder-collapse-indicator::after {
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:not(:has(.iconize-icon)) :is(.collapse-icon, .nav-folder-collapse-indicator)::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -2810,14 +2812,17 @@ body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root)
   transition: opacity 90ms ease, background-color 80ms ease;
   pointer-events: none;
 }
-body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root).is-collapsed > .nav-folder-title:not(:has(.iconize-icon)) .nav-folder-collapse-indicator::after {
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root).is-collapsed > .nav-folder-title:not(:has(.iconize-icon)) :is(.collapse-icon, .nav-folder-collapse-indicator)::after,
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:not(:has(.iconize-icon)) :is(.collapse-icon, .nav-folder-collapse-indicator).is-collapsed::after {
   mask-image: var(--mp-icon-folder);
   -webkit-mask-image: var(--mp-icon-folder);
 }
-body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:not(:has(.iconize-icon)):is(:hover, .is-being-dragged-over) .nav-folder-collapse-indicator::after {
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:not(:has(.iconize-icon)):is(:hover, .is-being-dragged-over) :is(.collapse-icon, .nav-folder-collapse-indicator)::after,
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root).is-being-dragged-over > .nav-folder-title:not(:has(.iconize-icon)) :is(.collapse-icon, .nav-folder-collapse-indicator)::after {
   opacity: 0;
 }
-body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:not(:has(.iconize-icon)):is(:hover, .is-being-dragged-over) .nav-folder-collapse-indicator > svg {
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:not(:has(.iconize-icon)):is(:hover, .is-being-dragged-over) :is(.collapse-icon, .nav-folder-collapse-indicator) > svg,
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root).is-being-dragged-over > .nav-folder-title:not(:has(.iconize-icon)) :is(.collapse-icon, .nav-folder-collapse-indicator) > svg {
   opacity: 1;
   color: var(--mp-green-deep);
 }
@@ -2848,21 +2853,24 @@ body:is(.theme-light, .theme-dark):not(.mp-icons-off) :is(.nav-file-title, .nav-
   height: 16px !important;
   display: block;
 }
-body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:has(> .iconize-icon) .nav-folder-collapse-indicator {
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:has(> .iconize-icon) :is(.collapse-icon, .nav-folder-collapse-indicator) {
   height: calc(1em * var(--line-height-tight, 1.35));
   margin-top: 0;
   align-items: center;
+  opacity: 1;
   z-index: 2;
 }
-body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:has(> .iconize-icon) .nav-folder-collapse-indicator > svg {
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:has(> .iconize-icon) :is(.collapse-icon, .nav-folder-collapse-indicator) > svg {
   opacity: 0;
   transition: opacity 90ms ease;
 }
-body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:has(> .iconize-icon):is(:hover, .is-being-dragged-over) > .iconize-icon {
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:has(> .iconize-icon):is(:hover, .is-being-dragged-over) > .iconize-icon,
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root).is-being-dragged-over > .nav-folder-title:has(> .iconize-icon) > .iconize-icon {
   opacity: 0;
   pointer-events: none;
 }
-body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:has(> .iconize-icon):is(:hover, .is-being-dragged-over) .nav-folder-collapse-indicator > svg {
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root) > .nav-folder-title:has(> .iconize-icon):is(:hover, .is-being-dragged-over) :is(.collapse-icon, .nav-folder-collapse-indicator) > svg,
+body:is(.theme-light, .theme-dark):not(.mp-icons-off) .nav-folder:not(.mod-root).is-being-dragged-over > .nav-folder-title:has(> .iconize-icon) :is(.collapse-icon, .nav-folder-collapse-indicator) > svg {
   opacity: 1;
   color: var(--mp-green-deep);
 }
@@ -3063,4 +3071,50 @@ body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) .
 body:is(.theme-light, .theme-dark):not(.mp-icons-off):not(.mp-icons-tree-only) .menu .menu-item .menu-item-icon:has(> svg:is(.lucide-table, .lucide-database))::before {
   mask-image: var(--mp-icon-database);
   -webkit-mask-image: var(--mp-icon-database);
+}
+
+/* ==============================================================================
+   12. 右下方状态栏：右侧边栏全宽停靠（收起侧栏自动还原）
+   ============================================================================== */
+
+:root {
+  --ob-right-status-bar-height: 28px;
+}
+
+/* 右侧边栏展开时声明锚点，并在底部腾出与状态栏等高空间，垫在 Claudian 等侧栏面板正下方 */
+.workspace-split.mod-right-split:not(.is-sidedock-collapsed) {
+  anchor-name: --ob-right-sidebar;
+  padding-bottom: var(--ob-right-status-bar-height);
+  box-sizing: border-box;
+}
+
+/* 右侧边栏展开时：状态栏横贯右侧边栏全宽，纯直角墨线硬切；收起侧栏自动还原 */
+body:has(.workspace-split.mod-right-split:not(.is-sidedock-collapsed)) .status-bar {
+  position: fixed !important;
+  position-anchor: --ob-right-sidebar;
+  left: anchor(left) !important;
+  right: anchor(right) !important;
+  bottom: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  height: var(--ob-right-status-bar-height) !important;
+  min-height: var(--ob-right-status-bar-height) !important;
+  box-sizing: border-box !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+  padding: 0 12px !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+
+  border-radius: 0px !important;
+  border-top: 1px solid var(--mp-ink-border) !important;
+  border-left: 1px solid var(--mp-ink-border) !important;
+  border-right: none !important;
+  border-bottom: none !important;
+  background-color: var(--status-bar-background) !important;
+  color: var(--status-bar-text-color) !important;
+  z-index: 25 !important;
 }
