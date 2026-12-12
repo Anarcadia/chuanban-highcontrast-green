@@ -2,9 +2,11 @@
 
 ![chuanban-green Theme Screenshot](screenshot.png)
 
-> 📌 **最新版 1.0.5 版界面示意图，采用「vivo Sans（阅读模式锐利印刷黑体）+ Sarasa Mono Slab SC（更纱黑体等距 Slab · 编辑模式打字机黑体）」推荐下载的字体方案才有效果**（未预装上述字体时，主题会自动回退至 macOS「冬青黑体 Hiragino Sans GB × SF Mono/苹方」或 Windows「Segoe UI/微软雅黑 × Consolas/思源黑体/微软雅黑」原厂清晰黑体方案，并完整支持通过 Obsidian 原生「设置 → 外观 → 字体」菜单自定义切换）。
+> 📌 **实机界面示意图采用「vivo Sans（阅读模式锐利印刷黑体）+ Sarasa Mono Slab SC（更纱黑体等距 Slab · 编辑模式打字机黑体）」推荐字体方案渲染**（未预装上述字体时，主题会自动回退至 macOS「冬青黑体 Hiragino Sans GB × SF Mono/苹方」或 Windows「Segoe UI/微软雅黑 × Consolas/思源黑体/微软雅黑」原厂清晰黑体方案，并完整支持通过 Obsidian 原生「设置 → 外观 → 字体」菜单自定义切换）。
 
 **`chuanban-green`（松绿记事本）** is a Warm Editorial Neo-Brutalist theme for Obsidian, combining an exposed `1px` high-contrast grid, `0px` sharp corners, a 3-tier warm newsprint paper palette, dual-mode typography separation (editorial gothic for reading + typewriter slab mono for editing), triple-enhanced bold highlights, and soothing forest/sage green accents with hard-edge offset shadows.
+
+> **Related Themes & Full Workbench**: This repository maintains the standalone, pure-CSS Obsidian Community Theme (`chuanban-green`). Also see sibling standalone themes [**`chuanban`**](https://github.com/Anarcadia/obsidian-chuanban-theme) (Warm Ivory Editorial) and [**`chuanban-notionlikeHC`**](https://github.com/Anarcadia/chuanban-notionlikeHC) (Notion Light & Dark High Contrast), or the all-in-one [**`obsidian-chuanban-suite`**](https://github.com/Anarcadia/obsidian-chuanban-suite) workbench bundle (with companion UI plugins, snippets & font installer).
 
 ---
 
@@ -21,7 +23,7 @@
 
 ### 🖋️ 推荐下载的字体方案 (Recommended Font Pairing)
 
-为了获得与上方 `v1.0.4` 界面示意图 100% 一致的满血双模式排版体验，推荐在系统中下载安装以下两套免费字体（**安装后无需在 Obsidian 外观中手动设置，主题内置 `@font-face` 探针会自动识别并接管**）：
+为了获得与上方界面示意图一致的满血双模式排版体验，推荐在系统中下载安装以下两套免费字体（**安装后无需在 Obsidian 外观中手动设置，主题内置 `@font-face` 探针会自动识别并接管**）：
 
 1. **阅读模式（`.markdown-rendered`）推荐下载字体**：**`vivo Sans`**（或 **`OPPO Sans 4.0`** / **`思源黑体 Source Han Sans SC`**）
    - 正文自动调用 `400 Regular`，粗体直通 `750 ExtraBold`，标题直通 `850 Heavy`，呈现刀锋般锐利的现代杂志印张质感。
@@ -43,7 +45,7 @@
 1. Open Obsidian -> **Settings -> Appearance -> Themes -> Manage**, search for **`chuanban-green`**（松绿记事本）, and click **Install and use**; or copy this folder into your vault's `.obsidian/themes/chuanban-green/` directory.
 2. *(Optional)* With the **Style Settings** plugin installed, open **`chuanban-green (松绿记事本)`** to customize:
    - **Active Tab Style**: `Sage Bold (竹青浓绿底 + 炭黑粗体字)` ⇄ `Forest Dark (深松墨绿底 + 象牙米白字)`
-   - **Body Typography Preset**: `Editorial Heavy Gothic (现代印刷黑粗体)` ⇄ `Typewriter Slab (更纱打字机体)` ⇄ `Classic Bookish Serif (Anthropic Serif 西文 + 宋体-简)`
+   - **Body Typography Preset**: `Editorial Heavy Gothic (现代印刷黑粗体)` ⇄ `Typewriter Slab (更纱打字机体)` ⇄ `Classic Bookish Serif (Source Serif 4 / Charter 西文 + 宋体-简)`
    - **Default Line Icon Kit**: `All UI (文件树 + Tab + 面包屑 + 菜单 · 默认)` ⇄ `File Tree Only (仅文件树)` ⇄ `Off (关闭)`
    - **Hard Shadow Offset**: Default `3px`
 
@@ -60,7 +62,7 @@ See [CHANGELOG.md](CHANGELOG.md) for full details.
   - **Obsidian 1.15.1 Core Fixes**: Rewrote native `Bases` styling (Table / Cards / List / Kanban, toolbar views, CTA & menus) using authentic 1.15 `.bases-*` classes; hardened `.setting-group.mod-list .checkbox-container` mechanical toggle alignment; removed background blocks from `.cm-formatting-list` bullets and restricted `.cm-formatting-quote` (`>`) pine-green badges to active Live Preview lines & Source Mode; locked opaque ribbon color on macOS dark translucent windows.
   - **IBM Carbon Swiss-Grid Claudian Upgrade**: Added permanent `1px` vertical divider on `.claudian-session-resizer`, active session `3px` pine-green accent bar, flush-mounted `0px` tab strip, three-tier divided composer with `overflow: visible` popover protection, and left `2px` pine-green Dismissible Tags (with `:empty` slot hiding).
   - **Default Line Icon Kit & Iconize Track Unification**: Built-in 10-icon pure-CSS SVG mask kit for File Explorer (`.md` / `.base` / `.canvas` / `.excalidraw.md` / `.pdf` / images / media), top tabs, breadcrumbs, Quick Switcher (`⌘ O`), `[[` link suggest (excluding Command Palette `⌘ P`), and document context-menu items; folders display line icons at rest and reveal collapse chevrons on hover; unified `obsidian-icon-folder` (Iconize) icons onto the exact `-20px` icon track with first-line optical centering (`mp-icon-kit` Style Settings toggle).
-  - **Unified Empty-State Actions & Bookish Serif Upgrade**: Unified native `.mod-pill` empty-tab entries and Excalidraw buttons into equal-width `0px` ivory cards with hard-shadow hover; upgraded `mp-font-songti` / `preset-notion-serif` to `Anthropic Serif` (with cross-OS serif fallbacks) + full-width `Songti SC`, cleared bold text-stroke, and locked code blocks to monospace.
+  - **Unified Empty-State Actions & Bookish Serif Upgrade**: Unified native `.mod-pill` empty-tab entries and Excalidraw buttons into equal-width `0px` ivory cards with hard-shadow hover; upgraded `mp-font-songti` / `preset-notion-serif` to `Source Serif 4` / `Charter` (with cross-OS serif fallbacks) + full-width `Songti SC`, cleared bold text-stroke, and locked code blocks to monospace.
 - **`v1.0.5` (2026-11-10)** — **Windows Editing Mode Crisp CJK Fallback & Native Font Picker Integration (修复 Windows 编辑模式默认回退至「等线」笔画过细发虚问题，并全面打通 Obsidian 原生字体选择菜单)**:
   - **Windows Editing Mode Crisp CJK Fallback**: Replaced thin `DengXian` (等线) fallback in `@font-face 'MP Editorial Typewriter Fallback'`, `--mp-font-typewriter-stack`, and `--mp-font-mono-stack` with `Source Han Sans SC` / `Noto Sans CJK SC` and `Microsoft YaHei UI` / `Microsoft YaHei` (微软雅黑), ensuring crisp, solid Chinese strokes (`400 Regular`) in Editing Mode while preserving clear contrast against `750 ExtraBold` highlights.
   - **Obsidian Native Appearance Font Picker Support**: Connected `var(--font-text-override)`, `var(--font-interface-override)`, and `var(--font-monospace-override)` across `--font-text`, `.markdown-source-view.mod-cm6 .cm-content`, and all typography preset classes so custom fonts selected in Obsidian's built-in `Settings → Appearance → Font` menu take effect immediately in both Reading and Editing modes.

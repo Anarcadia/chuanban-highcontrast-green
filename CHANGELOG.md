@@ -32,7 +32,7 @@ All notable changes to **`chuanban-green`（松绿记事本）** are documented 
 - **Editing Mode Syntax Fixes**: Removed background block from `.cm-formatting-list` bullets and scoped `.cm-formatting-quote` (`>`) pine-green inverted badge strictly to active lines in Live Preview and Source Mode (eliminating solid green blocks on inactive Live Preview quote lines).
 - **macOS Dark Translucent Ribbon Lock**: Enforced opaque `var(--background-secondary)` and `1px` border on `body.is-translucent .workspace-ribbon.mod-primary`.
 - **Bookish Serif Preset Upgrade（书卷衬线模式升级）**:
-  - Routed `body.preset-notion-serif` / `.preset-notion-serif` and `body.mp-font-songti` to `'MP Western Serif'` (`Anthropic Serif` with cross-OS serif fallbacks) + full-width `Songti SC`, cleared `-webkit-text-stroke` on bold serif text to prevent blurry strokes, locked code blocks & inline code strictly to `var(--font-monospace)`, and refined CJK punctuation fallback.
+  - Routed `body.preset-notion-serif` / `.preset-notion-serif` and `body.mp-font-songti` to `'MP Western Serif'` (`Source Serif 4` / `Charter` with cross-OS serif fallbacks) + full-width `Songti SC`, cleared `-webkit-text-stroke` on bold serif text to prevent blurry strokes, locked code blocks & inline code strictly to `var(--font-monospace)`, and refined CJK punctuation fallback.
 
 ---
 
