@@ -4,6 +4,15 @@ All notable changes to **`chuanban-green`（松绿记事本）** are documented 
 
 ---
 
+## [1.1.2] - 2026-12-19
+
+### Fixed & Improved / 修复与改进
+- **Claudian Thinking Effort Slider Fix & Theme Styling（修复 Claudian 思考强度滑块无法交互问题，并完成松绿机械游标配色适配）**:
+  - Scoped the global `input[type="range"]` and `::-webkit-slider-thumb` `!important` overrides with `:not(.claudian-effort-slider)` so Claudian's transparent overlay range input retains its full `34px` hit height and `30px` thumb alignment instead of being flattened to `6px`.
+  - Added `pointer-events: none` protection on the visual track/thumb layers (`.claudian-effort-track`, `.claudian-effort-thumb`) and styled the effort popover slider with `chuanban-green` pine-green fill/labels, ink-bordered newsprint track, mechanical `30×32px` thumb, and dark-mode parity.
+
+---
+
 ## [1.1.1] - 2026-12-12
 
 ### Added & Fixed / 新增与修复

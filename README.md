@@ -55,6 +55,9 @@
 
 See [CHANGELOG.md](CHANGELOG.md) for full details.
 
+- **`v1.1.2` (2026-12-19)** — **Claudian Thinking Effort Slider Fix & Pine-Green Visual Integration (修复 Claudian 思考强度滑块交互失效并适配松绿机械游标配色)**:
+  - Excluded `.claudian-effort-slider` from global `input[type="range"]` `!important` overrides so Claudian's model effort slider restores full `34px` click/drag interaction across all effort stops.
+  - Adapted the effort slider label, filled track, star gradient, `30×32px` thumb, and infinity button to the `chuanban-green` pine-green newsprint palette in both light and dark modes.
 - **`v1.1.1` (2026-12-12)** — **Obsidian 1.15+ Folder Icon Fix & Right-Sidebar Full-Width Status Bar (Obsidian 1.15+ 文件夹图标兼容修复与状态栏右侧边栏全宽停靠)**:
   - **Obsidian 1.15+ Folder Icon Compatibility**: Extended folder line-icon and Iconize hover-chevron selectors to support Obsidian 1.15+ `.collapse-icon`, explicit `opacity: 1`, `.is-collapsed`, and drag-over states.
   - **Right-Sidebar Full-Width Status Bar**: Docked `.status-bar` cleanly across the full width beneath the expanded right sidebar via CSS Anchor Positioning (`0px` ink borders, reserves space beneath Claudian and other side panels), automatically restoring when the right sidebar collapses.
